@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - MozTok</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">MozTok</div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link">Feed</a>
+            <a href="upload.html" class="nav-link">Upload</a>
+            <a href="profile.html" class="nav-link active">Perfil</a>
+            <button id="logoutBtn" class="btn-logout">Sair</button>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <img id="avatarImg" src="https://ui-avatars.com/api/?name=User&background=FF006E&color=fff&size=120" alt="Avatar">
+            </div>
+            <div class="profile-info">
+                <h2 id="profileUsername">Carregando...</h2>
+                <p id="profileBio" class="profile-bio">Bio do usuário</p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <strong id="videosCount">0</strong>
+                        <span>Vídeos</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="followersCount">0</strong>
+                        <span>Seguidores</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="followingCount">0</strong>
+                        <span>Seguindo</span>
+                    </div>
+                </div>
+                <button id="editProfileBtn" class="btn-secondary">Editar Perfil</button>
+            </div>
+        </div>
+
+        <div class="profile-videos">
+            <h3>Meus Vídeos</h3>
+            <div id="userVideos" class="video-grid"></div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Perfil</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label>Nome de usuário</label>
+                    <input type="text" id="editUsername" />
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="editBio" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

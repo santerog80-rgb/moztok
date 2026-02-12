@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - MozTok</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-box">
+            <h1 class="auth-logo">MozTok</h1>
+            <h2>Criar Conta</h2>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Nome de usuário" required />
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required />
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Senha (mínimo 6 caracteres)" required minlength="6" />
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+
+            <p class="auth-link">
+                Já tem conta? <a href="login.html">Entre aqui</a>
+            </p>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

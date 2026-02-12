@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MozTok - Vídeos Curtos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">MozTok</div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">Feed</a>
+            <a href="upload.html" class="nav-link">Upload</a>
+            <a href="profile.html" class="nav-link">Perfil</a>
+            <button id="logoutBtn" class="btn-logout">Sair</button>
+        </nav>
+    </header>
+
+    <!-- Video Feed Container -->
+    <div id="videoFeed" class="video-feed"></div>
+
+    <!-- Comments Modal -->
+    <div id="commentsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Comentários</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="commentsList" class="comments-list"></div>
+            <div class="comment-input-container">
+                <input type="text" id="commentInput" placeholder="Adicione um comentário..." />
+                <button id="sendCommentBtn">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/feed.js"></script>
+</body>
+</html>
