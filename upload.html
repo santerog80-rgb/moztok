@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload - MozTok</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">MozTok</div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link">Feed</a>
+            <a href="upload.html" class="nav-link active">Upload</a>
+            <a href="profile.html" class="nav-link">Perfil</a>
+            <button id="logoutBtn" class="btn-logout">Sair</button>
+        </nav>
+    </header>
+
+    <div class="upload-container">
+        <div class="upload-box">
+            <h2>Publicar Vídeo</h2>
+            
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="videoFile" accept="video/*" hidden />
+                <div class="upload-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Clique ou arraste um vídeo</p>
+                    <small>MP4, WebM, ou MOV (máx. 50MB)</small>
+                </div>
+                <video id="videoPreview" class="video-preview" controls style="display: none;"></video>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Descrição</label>
+                <textarea id="description" placeholder="Escreva uma descrição..." rows="4"></textarea>
+            </div>
+
+            <button id="uploadBtn" class="btn-primary" disabled>Publicar</button>
+            
+            <div id="uploadProgress" class="upload-progress" style="display: none;">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="progressText">Carregando...</p>
+            </div>
+
+            <div id="uploadMessage" class="upload-message"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>
